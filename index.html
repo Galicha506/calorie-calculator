@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор калорій</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 400px; margin: auto; }
+    input, select, button { margin: 5px 0; width: 100%; padding: 8px; }
+    h3 { color: green; }
+  </style>
+</head>
+<body>
+  <h2>Калькулятор калорій</h2>
+
+  <label>Вага (кг):</label>
+  <input id="weight" type="number" placeholder="Наприклад, 60">
+
+  <label>Зріст (см):</label>
+  <input id="height" type="number" placeholder="Наприклад, 165">
+
+  <label>Вік:</label>
+  <input id="age" type="number" placeholder="Наприклад, 25">
+
+  <label>Рівень активності:</label>
+  <select id="activity">
+    <option value="1.2">Низька</option>
+    <option value="1.55">Середня</option>
+    <option value="1.9">Висока</option>
+  </select>
+
+  <button onclick="calculate()">Розрахувати калораж</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function calculate() {
+      let weight = parseFloat(document.getElementById("weight").value);
+      let height = parseFloat(document.getElementById("height").value);
+      let age = parseFloat(document.getElementById("age").value);
+      let multiplier = parseFloat(document.getElementById("activity").value);
+
+      if (!weight  !height  !age) {
+        alert("Будь ласка, введіть всі значення!");
+        return;
+      }
+
+      // Формула для жінок
+      let BMR = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+      let TotalCalories = Math.round(BMR * multiplier);
+
+      document.getElementById("result").innerText = "Ваш денний калораж: " + TotalCalories + " ккал";
+    }
+  </script>
+</body>
+</html>
